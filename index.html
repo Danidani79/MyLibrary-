@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="it">
 <head>
@@ -8,665 +7,118 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="My Library">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>My Library</title>
-
+<link rel="manifest" href="manifest.json">
 <style>
-:root{
- --paper:#f3efe7;--card:#fffdf9;--ink:#282821;
- --muted:#827d72;--line:#ded8cc;--accent:#987c5d
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--paper);color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
-}
-header{
- padding:22px 18px 14px;position:sticky;top:0;
- background:rgba(243,239,231,.96);backdrop-filter:blur(12px);
- z-index:5;border-bottom:1px solid var(--line)
-}
-.brand{font-family:Georgia,serif;font-size:29px;letter-spacing:-.7px}
-.sub{color:var(--muted);font-size:12px;margin-top:3px;letter-spacing:1.5px;text-transform:uppercase}
-main{padding:16px 16px 100px;max-width:900px;margin:auto}
-.toolbar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-button,.btn{
- border:1px solid var(--line);background:var(--card);color:var(--ink);
- padding:11px 14px;border-radius:12px;font-size:14px;cursor:pointer
-}
-button.primary{background:var(--ink);color:white;border-color:var(--ink)}
-button.danger{color:#a33;border-color:#d9b8b2}
-button:active{opacity:.7}
-input,select,textarea{
- width:100%;border:1px solid var(--line);background:var(--card);
- padding:12px;border-radius:11px;font:inherit;color:var(--ink);margin:5px 0 12px
-}
-.search{margin:10px 0 12px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
-.sectionhead h2{font:22px Georgia,serif;margin:0}
-.hint{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.book{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}
-.cover{
- height:170px;background:linear-gradient(145deg,#ded4c4,#b9a58b);
- display:flex;align-items:center;justify-content:center;padding:15px;
- text-align:center;color:#40382f;font:19px Georgia,serif;position:relative
-}
-.cover .fallback{max-height:100%;overflow:hidden}
-.bookinfo{padding:10px}
-.booktitle{font:16px Georgia,serif;line-height:1.2}
-.author{font-size:12px;color:var(--muted);margin-top:5px}
-.bookactions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
-.bookactions button{padding:7px 8px;font-size:12px;flex:1}
-.empty{
- border:1px dashed #c9c0b3;border-radius:14px;padding:28px 18px;
- text-align:center;color:var(--muted);line-height:1.5
-}
-.shelf-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.shelf{
- background:var(--card);border:1px solid var(--line);
- border-radius:12px;padding:16px;text-align:left
-}
-.shelf strong{display:block;font:18px Georgia,serif}
-.shelf small{color:var(--muted)}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:rgba(243,239,231,.97);border-top:1px solid var(--line);
- display:flex;justify-content:space-around;
- padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:6
-}
-.bottom button{border:0;background:transparent;padding:7px 6px;color:var(--muted);font-size:12px}
-.bottom button.active{color:var(--ink);font-weight:700}
-dialog{
- border:0;border-radius:18px;width:min(92vw,480px);
- padding:20px;background:var(--paper);color:var(--ink);
- box-shadow:0 12px 50px #0003
-}
-dialog::backdrop{background:#17151088}
-dialog h2{font:24px Georgia,serif;margin:0 0 15px}
-.dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.smallnote{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}
-
-/* Lettore PDF */
-.reader{
- position:fixed;inset:0;background:#e8e4dc;z-index:20;
- display:none;flex-direction:column
-}
-.reader.show{display:flex}
-.readerbar{
- padding:10px;display:flex;gap:8px;align-items:center;
- background:var(--paper);border-bottom:1px solid var(--line);
- flex-shrink:0
-}
-.readerbar strong{
- flex:1;font:16px Georgia,serif;overflow:hidden;
- white-space:nowrap;text-overflow:ellipsis
-}
-.readerbar button{padding:9px 12px}
-#pdfStatus{
- text-align:center;font-size:12px;color:var(--muted);
- padding:7px;background:var(--paper)
-}
-#pdfPages{
- flex:1;overflow:auto;-webkit-overflow-scrolling:touch;
- padding:12px 0 30px
-}
-.pdf-page{
- margin:0 auto 12px;background:white;
- box-shadow:0 2px 8px #0002;line-height:0;
-}
-.pdf-page canvas{display:block;width:100%;height:auto}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .cover{height:210px}
- #pdfPages{padding:20px}
-}
+:root{--paper:#f3efe7;--ink:#282722;--muted:#77736b;--line:#d9d2c6;--white:#fffdf9;--danger:#a33d35}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}header{padding:22px 18px 14px;max-width:1100px;margin:auto}h1{font:400 32px Georgia,serif;margin:0 0 5px}.subtitle{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:auto;padding:0 16px 50px}.toolbar,.searchrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px 13px;border-radius:9px;cursor:pointer}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.danger{color:var(--danger)}
+.searchrow input{flex:1;min-width:170px}input,select{border:1px solid var(--line);border-radius:9px;padding:11px;background:var(--white);color:var(--ink);min-width:0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:#ded5c8;border-color:#c8bbaa}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.sectionhead h2{font:400 22px Georgia,serif;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}.book{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.cover{height:205px;background:#e5ded2;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.cover .fallback{font:400 18px Georgia,serif;text-align:center;padding:17px;max-height:100%;overflow:hidden;color:#51483e}
+.bookinfo{padding:10px}.booktitle{font:400 16px Georgia,serif;line-height:1.25;overflow-wrap:anywhere}.author{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}.bookactions{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.bookactions button{font-size:11px;padding:7px 8px;border-radius:7px}
+.empty{padding:35px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{background:var(--paper);width:min(480px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:18px}.dialog h2{font:400 23px Georgia,serif;margin:0 0 15px}
+.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.reader{position:fixed;inset:0;background:#252421;z-index:20;display:none;flex-direction:column}.reader.open{display:flex}.readerbar{display:flex;align-items:center;gap:8px;padding:10px;background:#302f2b;color:white;flex-wrap:wrap}.readerbar strong{flex:1;font-size:14px;min-width:100px}.readerbar button{padding:7px 10px;background:#f3efe7}
+#pdfPages{overflow:auto;flex:1;padding:12px;display:flex;align-items:center;flex-direction:column;gap:12px}#pdfPages canvas{max-width:100%;height:auto;background:white;box-shadow:0 2px 12px #0005}.notice{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.5}
+@media(min-width:700px){header{padding-top:32px}.cover{height:230px}}
 </style>
 </head>
-
 <body>
-<header>
- <div class="brand">My Library</div>
- <div class="sub">La tua biblioteca personale</div>
-</header>
-
-<main><div id="view"></div></main>
-
-<nav class="bottom">
- <button data-tab="library" class="active">Biblioteca</button>
- <button data-tab="shelves">Scaffali</button>
- <button data-tab="authors">Autori</button>
- <button data-tab="favorites">Preferiti</button>
- <button data-tab="settings">Impostazioni</button>
-</nav>
-
-<dialog id="editDialog">
- <h2 id="dialogTitle">Aggiungi libro</h2>
- <form id="bookForm">
-  <label>Titolo<input id="fTitle" required></label>
-  <label>Autore<input id="fAuthor"></label>
-  <label>Scaffale<select id="fShelf"></select></label>
-  <label>Anno<input id="fYear" inputmode="numeric"></label>
-  <label>Descrizione<textarea id="fDesc" rows="2"></textarea></label>
-  <div class="dialog-actions">
-   <button type="button" id="cancelEdit">Annulla</button>
-   <button class="primary" type="submit">Salva</button>
-  </div>
- </form>
-</dialog>
-
-<div class="reader" id="reader">
- <div class="readerbar">
-  <strong id="readerTitle">Lettura</strong>
-  <button id="zoomOut">−</button>
-  <button id="zoomIn">＋</button>
-  <button id="closeReader">Chiudi</button>
+<header><h1>My Library</h1><div class="subtitle">La tua biblioteca personale</div></header>
+<main>
+ <div class="toolbar">
+  <button class="primary" onclick="chooseFiles()">＋ Aggiungi PDF</button>
+  <button onclick="backupExport()">Esporta backup</button>
+  <button onclick="document.getElementById('restoreInput').click()">Importa backup</button>
  </div>
- <div id="pdfStatus">Caricamento PDF…</div>
- <div id="pdfPages"></div>
-</div>
-
+ <div class="searchrow">
+  <input id="searchInput" type="search" placeholder="Cerca titolo o autore…" oninput="renderBooks()">
+  <select id="shelfFilter" onchange="renderBooks()"><option value="">Tutti gli scaffali</option></select>
+ </div>
+ <div class="tabs">
+  <button id="tabAll" class="active" onclick="setView('all')">Tutti i libri</button>
+  <button id="tabFav" onclick="setView('favorites')">★ Preferiti</button>
+  <button id="tabAuthors" onclick="setView('authors')">Autori</button>
+  <button id="tabShelves" onclick="setView('shelves')">Scaffali</button>
+ </div>
+ <div class="sectionhead"><h2 id="viewTitle">Tutti i libri</h2><button id="addShelfBtn" onclick="addShelf()">＋ Scaffale</button></div>
+ <div id="bookGrid" class="grid"></div>
+ <div class="notice">I libri e le copertine sono conservati nel dispositivo. Esporta periodicamente un backup per conservarne una copia.</div>
+</main>
 <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
-
-<!-- Lettore PDF open source Mozilla PDF.js -->
+<input type="file" id="coverInput" accept="image/*" hidden>
+<input type="file" id="restoreInput" accept="application/json,.json" hidden>
+<div class="modal" id="editModal"><div class="dialog">
+ <h2>Dettagli del libro</h2>
+ <div class="field"><label for="editTitle">Titolo</label><input id="editTitle"></div>
+ <div class="field"><label for="editAuthor">Autore</label><input id="editAuthor"></div>
+ <div class="field"><label for="editShelf">Scaffale</label><input id="editShelf" list="shelfOptions" placeholder="Es. Filosofia"></div>
+ <datalist id="shelfOptions"></datalist>
+ <div class="dialog-actions"><button onclick="closeEdit()">Annulla</button><button class="primary" onclick="saveEdit()">Salva</button></div>
+</div></div>
+<div class="reader" id="reader"><div class="readerbar"><button onclick="closeReader()">← Chiudi</button><strong id="readerTitle">Lettore PDF</strong><button onclick="changeZoom(-0.15)">−</button><button onclick="changeZoom(0.15)">＋</button></div><div id="pdfPages"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <script>
-const DB='my-library-db', STORE='books', META='meta';
-
-let db, books=[];
-let shelves=['Filosofia','Poesia','Arte','Spiritualità','Da leggere'];
-let tab='library', editing=null, currentPdf=null;
-let currentScale=1;
-let renderToken=0;
-
-const $=s=>document.querySelector(s);
-
-if(window.pdfjsLib){
- pdfjsLib.GlobalWorkerOptions.workerSrc=
- 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+'use strict';
+const DB='my-library-db',STORE='books',META='meta';
+let db,books=[],shelves=[],currentView='all',editingId=null,selectedCoverId=null,currentPdf=null,zoom=1;
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(META))d.createObjectStore(META,{keyPath:'key'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}
+function getAllBooks(){return new Promise((res,rej)=>{const r=tx(STORE).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function getMeta(key){return new Promise(res=>{const r=tx(META).get(key);r.onsuccess=()=>res(r.result?.value);r.onerror=()=>res(null)})}
+function setMeta(key,value){return new Promise((res,rej)=>{const r=tx(META,'readwrite').put({key,value});r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+function saveBook(b){return new Promise((res,rej)=>{const r=tx(STORE,'readwrite').put(b);r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+function deleteBook(id){return new Promise((res,rej)=>{const r=tx(STORE,'readwrite').delete(id);r.onsuccess=res;r.onerror=()=>rej(r.error)})}
+async function init(){try{await openDB();books=await getAllBooks();shelves=await getMeta('shelves')||[];renderBooks()}catch(e){alert('Non riesco ad aprire la biblioteca su questo dispositivo.');console.error(e)}}
+function chooseFiles(){$('#fileInput').click()}
+$('#fileInput').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const file of files){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))continue;await saveBook({id:uid(),title:file.name.replace(/\.pdf$/i,''),author:'',shelf:'Senza scaffale',favorite:false,blob:file,created:Date.now()})}await refresh()});
+async function refresh(){books=await getAllBooks();renderBooks()}
+function coverHtml(b){if(b.cover)return `<div class="cover"><img src="${b.cover}" alt="Copertina di ${esc(b.title)}"></div>`;return `<div class="cover"><div class="fallback">${esc(b.title||'Senza titolo')}</div></div>`}
+function bookCard(b){return `<article class="book">${coverHtml(b)}<div class="bookinfo"><div class="booktitle">${esc(b.title)}</div><div class="author">${esc(b.author||'Autore non indicato')} · ${esc(b.shelf||'Senza scaffale')}</div><div class="bookactions"><button onclick="readBook('${b.id}')">Leggi</button><button onclick="editBook('${b.id}')">Modifica</button><button onclick="chooseCover('${b.id}')">Copertina</button>${b.cover?`<button onclick="removeCover('${b.id}')">Togli foto</button>`:''}<button onclick="toggleFav('${b.id}')">${b.favorite?'★':'☆'}</button><button class="danger" onclick="deleteBookAction('${b.id}')">Elimina</button></div></div></article>`}
+function renderBooks(){
+ const q=$('#searchInput').value.trim().toLowerCase(),shelf=$('#shelfFilter').value,grid=$('#bookGrid');
+ const titles={all:'Tutti i libri',favorites:'Preferiti',authors:'Autori',shelves:'Scaffali'};$('#viewTitle').textContent=titles[currentView];
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+ $('#tab'+({all:'All',favorites:'Fav',authors:'Authors',shelves:'Shelves'}[currentView])).classList.add('active');
+ $('#addShelfBtn').style.display=currentView==='shelves'?'inline-block':'none';
+ const allShelves=[...new Set([...shelves,...books.map(b=>b.shelf).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'it'));
+ $('#shelfFilter').innerHTML='<option value="">Tutti gli scaffali</option>'+allShelves.map(s=>`<option ${s===shelf?'selected':''} value="${esc(s)}">${esc(s)}</option>`).join('');
+ $('#shelfOptions').innerHTML=allShelves.map(s=>`<option value="${esc(s)}">`).join('');
+ let list=books.filter(b=>(!q||`${b.title} ${b.author}`.toLowerCase().includes(q))&&(!shelf||b.shelf===shelf));
+ if(currentView==='favorites')list=list.filter(b=>b.favorite);
+ if(currentView==='authors'){const names=[...new Set(list.map(b=>b.author||'Autore non indicato'))].sort((a,b)=>a.localeCompare(b,'it'));grid.innerHTML=names.length?names.map(n=>`<div class="bookinfo" style="border:1px solid var(--line);border-radius:10px;background:var(--white);padding:15px"><div class="booktitle">${esc(n)}</div><div class="author">${list.filter(b=>(b.author||'Autore non indicato')===n).length} libri</div><button style="margin-top:10px" onclick="filterAuthor('${esc(n).replace(/'/g,"&#39;")}')">Mostra libri</button></div>`).join(''):'<div class="empty">Nessun autore trovato.</div>';return}
+ if(currentView==='shelves'){grid.innerHTML=allShelves.length?allShelves.map(s=>`<div class="bookinfo" style="border:1px solid var(--line);border-radius:10px;background:var(--white);padding:15px"><div class="booktitle">${esc(s)}</div><div class="author">${books.filter(b=>b.shelf===s).length} libri</div><button style="margin-top:10px" onclick="filterShelf('${esc(s).replace(/'/g,"&#39;")}')">Apri scaffale</button></div>`).join(''):'<div class="empty">Non hai ancora creato scaffali.</div>';return}
+ grid.innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty">Nessun libro da mostrare. Aggiungi un PDF per iniziare.</div>';
 }
-
-function openDB(){
- return new Promise((resolve,reject)=>{
-  let r=indexedDB.open(DB,1);
-  r.onupgradeneeded=()=>{
-   let d=r.result;
-   if(!d.objectStoreNames.contains(STORE))
-    d.createObjectStore(STORE,{keyPath:'id'});
-   if(!d.objectStoreNames.contains(META))
-    d.createObjectStore(META);
-  };
-  r.onsuccess=()=>resolve(r.result);
-  r.onerror=()=>reject(r.error);
- });
-}
-
-function tx(store,mode='readonly'){
- return db.transaction(store,mode).objectStore(store);
-}
-
-function allBooks(){
- return new Promise((res,rej)=>{
-  let r=tx(STORE).getAll();
-  r.onsuccess=()=>res(r.result);
-  r.onerror=()=>rej(r.error);
- });
-}
-
-function saveBook(b){
- return new Promise((res,rej)=>{
-  let r=tx(STORE,'readwrite').put(b);
-  r.onsuccess=res;
-  r.onerror=()=>rej(r.error);
- });
-}
-
-function deleteBook(id){
- return new Promise((res,rej)=>{
-  let r=tx(STORE,'readwrite').delete(id);
-  r.onsuccess=res;
-  r.onerror=()=>rej(r.error);
- });
-}
-
-function getShelves(){
- return new Promise(res=>{
-  let r=tx(META).get('shelves');
-  r.onsuccess=()=>res(r.result||shelves);
- });
-}
-
-function saveShelves(){
- return new Promise(res=>{
-  let r=tx(META,'readwrite').put(shelves,'shelves');
-  r.onsuccess=res;
- });
-}
-
-function esc(s=''){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function coverHtml(b){
- return `<div class="cover"><div class="fallback">${esc(b.title||'Senza titolo')}</div></div>`;
-}
-
-function bookCard(b){
- return `
- <article class="book">
-  ${coverHtml(b)}
-  <div class="bookinfo">
-   <div class="booktitle">${esc(b.title)}</div>
-   <div class="author">${esc(b.author||'Autore non indicato')} · ${esc(b.shelf||'Senza scaffale')}</div>
-   <div class="bookactions">
-    <button onclick="readBook('${b.id}')">Leggi</button>
-    <button onclick="editBook('${b.id}')">Modifica</button>
-    <button onclick="toggleFav('${b.id}')">${b.favorite?'★':'☆'}</button>
-    <button class="danger" onclick="deleteBookAction('${b.id}')">Elimina</button>
-   </div>
-  </div>
- </article>`;
-}
-
-function render(){
- let v=$('#view');
-
- if(tab==='library'){
-  v.innerHTML=`
-   <div class="toolbar">
-    <button class="primary" onclick="chooseFiles()">＋ Importa PDF</button>
-    <button onclick="showAdd()">＋ Aggiungi scheda</button>
-   </div>
-   <input class="search" id="search" placeholder="Cerca titolo, autore o scaffale…" oninput="filterBooks()">
-   <div class="sectionhead">
-    <h2>La raccolta</h2>
-    <span class="hint">${books.length} libri</span>
-   </div>
-   <div id="bookGrid" class="grid">
-    ${books.length?books.map(bookCard).join(''):
-    '<div class="empty" style="grid-column:1/-1">La tua biblioteca è ancora vuota.<br>Importa il primo PDF per iniziare.</div>'}
-   </div>`;
- }
- else if(tab==='shelves'){
-  v.innerHTML=`
-   <div class="sectionhead">
-    <h2>I tuoi scaffali</h2>
-    <button onclick="addShelf()">＋ Nuovo</button>
-   </div>
-   <div class="shelf-list">
-    ${shelves.map(s=>`
-     <button class="shelf" onclick="openShelf('${esc(s).replace(/'/g,"\\'")}')">
-      <strong>${esc(s)}</strong>
-      <small>${books.filter(b=>b.shelf===s).length} libri</small>
-     </button>`).join('')}
-   </div>`;
- }
- else if(tab==='authors'){
-  let authors=[...new Set(books.map(b=>b.author).filter(Boolean))].sort();
-  v.innerHTML=`
-   <div class="sectionhead"><h2>Autori</h2><span class="hint">${authors.length} autori</span></div>
-   ${authors.length?`<div class="shelf-list">
-    ${authors.map(a=>`
-     <button class="shelf" onclick="openAuthor('${esc(a).replace(/'/g,"\\'")}')">
-      <strong>${esc(a)}</strong>
-      <small>${books.filter(b=>b.author===a).length} libri</small>
-     </button>`).join('')}
-   </div>`:'<div class="empty">Gli autori compariranno quando aggiungerai i libri.</div>'}`;
- }
- else if(tab==='favorites'){
-  let f=books.filter(b=>b.favorite);
-  v.innerHTML=`
-   <div class="sectionhead"><h2>Preferiti</h2></div>
-   <div class="grid">
-    ${f.length?f.map(bookCard).join(''):
-    '<div class="empty" style="grid-column:1/-1">Non hai ancora libri preferiti.</div>'}
-   </div>`;
- }
- else{
-  v.innerHTML=`
-   <div class="sectionhead"><h2>Impostazioni</h2></div>
-   <div class="shelf-list">
-    <button class="shelf" onclick="exportBackup()">
-     <strong>Esporta biblioteca</strong>
-     <small>Salva PDF e schede in un backup</small>
-    </button>
-    <button class="shelf" onclick="importBackup()">
-     <strong>Ripristina backup</strong>
-     <small>Importa un backup precedente</small>
-    </button>
-   </div>
-   <p class="smallnote">I libri vengono conservati nello spazio locale del browser su questo dispositivo. Esporta regolarmente un backup e conserva una copia dei PDF in File o iCloud Drive. La rimozione dei dati del sito può cancellare la biblioteca.</p>
-   <p class="smallnote">Il lettore PDF utilizza PDF.js, progetto open source Mozilla.</p>`;
- }
-
- document.querySelectorAll('.bottom button').forEach(b=>
-  b.classList.toggle('active',b.dataset.tab===tab)
- );
-}
-
-function filterBooks(){
- let q=$('#search').value.toLowerCase();
- let a=books.filter(b=>
-  [b.title,b.author,b.shelf,b.description].join(' ').toLowerCase().includes(q)
- );
- $('#bookGrid').innerHTML=a.length?a.map(bookCard).join(''):
- '<div class="empty" style="grid-column:1/-1">Nessun risultato.</div>';
-}
-
-function chooseFiles(){
- $('#fileInput').click();
-}
-
-$('#fileInput').addEventListener('change',async e=>{
- for(let file of e.target.files){
-  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))continue;
-  let b={
-   id:crypto.randomUUID(),
-   title:file.name.replace(/\.pdf$/i,''),
-   author:'',
-   shelf:shelves[0]||'Da catalogare',
-   year:'',
-   description:'',
-   favorite:false,
-   blob:file,
-   added:Date.now()
-  };
-  await saveBook(b);
- }
- e.target.value='';
- await refresh();
-});
-
-function showAdd(){
- editing=null;
- $('#dialogTitle').textContent='Nuova scheda';
- $('#bookForm').reset();
- fillShelfSelect();
- $('#editDialog').showModal();
-}
-
-function fillShelfSelect(){
- $('#fShelf').innerHTML=shelves.map(s=>`<option>${esc(s)}</option>`).join('');
-}
-
-function editBook(id){
- let b=books.find(x=>x.id===id);
- if(!b)return;
- editing=id;
- $('#dialogTitle').textContent='Modifica libro';
- fillShelfSelect();
- $('#fTitle').value=b.title;
- $('#fAuthor').value=b.author||'';
- $('#fShelf').value=b.shelf||shelves[0];
- $('#fYear').value=b.year||'';
- $('#fDesc').value=b.description||'';
- $('#editDialog').showModal();
-}
-
-$('#cancelEdit').onclick=()=>$('#editDialog').close();
-
-$('#bookForm').onsubmit=async e=>{
- e.preventDefault();
- let b=editing?books.find(x=>x.id===editing):{
-  id:crypto.randomUUID(),favorite:false,blob:null,added:Date.now()
- };
- Object.assign(b,{
-  title:$('#fTitle').value.trim(),
-  author:$('#fAuthor').value.trim(),
-  shelf:$('#fShelf').value,
-  year:$('#fYear').value,
-  description:$('#fDesc').value
- });
- await saveBook(b);
- $('#editDialog').close();
- await refresh();
-};
-
-async function toggleFav(id){
- let b=books.find(x=>x.id===id);
- if(!b)return;
- b.favorite=!b.favorite;
- await saveBook(b);
- await refresh();
-}
-
-async function deleteBookAction(id){
- let b=books.find(x=>x.id===id);
- if(!b)return;
- if(!confirm(`Vuoi eliminare "${b.title}" dalla biblioteca?`))return;
- await deleteBook(id);
- await refresh();
-}
-
-/* Apertura e visualizzazione PDF con PDF.js */
-
-async function readBook(id){
- let b=books.find(x=>x.id===id);
- if(!b||!b.blob){
-  alert('Questa scheda non contiene un PDF.');
-  return;
- }
-
- if(!window.pdfjsLib){
-  alert('Il lettore PDF non è riuscito a caricarsi. Controlla la connessione Internet e riprova.');
-  return;
- }
-
- currentPdf=null;
- currentScale=1;
- renderToken++;
-
- $('#readerTitle').textContent=b.title;
- $('#pdfStatus').textContent='Caricamento PDF…';
- $('#pdfPages').innerHTML='';
- $('#reader').classList.add('show');
-
- try{
-  let data=await b.blob.arrayBuffer();
-  let loading=pdfjsLib.getDocument({data});
-  currentPdf=await loading.promise;
-  $('#pdfStatus').textContent=`${currentPdf.numPages} pagine`;
-  await renderPdfPages();
- }catch(error){
-  console.error(error);
-  $('#pdfStatus').textContent='Impossibile aprire il PDF.';
-  $('#pdfPages').innerHTML='<p style="text-align:center;padding:20px">Il documento non è leggibile.</p>';
- }
-}
-
-async function renderPdfPages(){
- if(!currentPdf)return;
-
- const token=++renderToken;
- const container=$('#pdfPages');
- container.innerHTML='';
-
- let availableWidth=Math.min(container.clientWidth-16,900);
- if(availableWidth<100)availableWidth=320;
-
- for(let n=1;n<=currentPdf.numPages;n++){
-  if(token!==renderToken)return;
-
-  let page=await currentPdf.getPage(n);
-  let base=page.getViewport({scale:1});
-  let scale=(availableWidth/base.width)*currentScale;
-  let viewport=page.getViewport({scale:scale});
-
-  let wrap=document.createElement('div');
-  wrap.className='pdf-page';
-  wrap.style.width=viewport.width+'px';
-
-  let canvas=document.createElement('canvas');
-  let context=canvas.getContext('2d');
-
-  const ratio=window.devicePixelRatio||1;
-  canvas.width=Math.floor(viewport.width*ratio);
-  canvas.height=Math.floor(viewport.height*ratio);
-  canvas.style.width=viewport.width+'px';
-  canvas.style.height=viewport.height+'px';
-
-  wrap.appendChild(canvas);
-  container.appendChild(wrap);
-
-  await page.render({
-   canvasContext:context,
-   viewport:viewport,
-   transform:ratio!==1?[ratio,0,0,ratio,0,0]:null
-  }).promise;
- }
-
- if(token===renderToken){
-  $('#pdfStatus').textContent=`${currentPdf.numPages} pagine`;
- }
-}
-
-$('#zoomIn').onclick=async()=>{
- if(!currentPdf)return;
- currentScale=Math.min(currentScale+0.2,2.5);
- $('#pdfPages').scrollTop=0;
- await renderPdfPages();
-};
-
-$('#zoomOut').onclick=async()=>{
- if(!currentPdf)return;
- currentScale=Math.max(currentScale-0.2,0.6);
- $('#pdfPages').scrollTop=0;
- await renderPdfPages();
-};
-
-$('#closeReader').onclick=()=>{
- renderToken++;
- currentPdf=null;
- $('#reader').classList.remove('show');
- $('#pdfPages').innerHTML='';
-};
-
-async function addShelf(){
- let n=prompt('Nome del nuovo scaffale:');
- if(n&&n.trim()&&!shelves.includes(n.trim())){
-  shelves.push(n.trim());
-  await saveShelves();
-  render();
- }
-}
-
-function openShelf(s){
- let a=books.filter(b=>b.shelf===s);
- $('#view').innerHTML=`
-  <div class="sectionhead">
-   <h2>${esc(s)}</h2>
-   <button onclick="render()">← Indietro</button>
-  </div>
-  <div class="grid">
-   ${a.length?a.map(bookCard).join(''):
-   '<div class="empty" style="grid-column:1/-1">Questo scaffale è vuoto.</div>'}
-  </div>`;
-}
-
-function openAuthor(a){
- let x=books.filter(b=>b.author===a);
- $('#view').innerHTML=`
-  <div class="sectionhead">
-   <h2>${esc(a)}</h2>
-   <button onclick="render()">← Indietro</button>
-  </div>
-  <div class="grid">${x.map(bookCard).join('')}</div>`;
-}
-
-/* Backup */
-
-function exportBackup(){
- backupExport();
-}
-
-async function backupExport(){
- let data=[];
- for(let b of books){
-  let copy={...b,blob:b.blob?await blobToData(b.blob):null};
-  data.push(copy);
- }
- let blob=new Blob([
-  JSON.stringify({version:1,shelves,books:data})
- ],{type:'application/json'});
- downloadBlob(blob,'my-library-backup.json');
-}
-
-function blobToData(blob){
- return new Promise((res,rej)=>{
-  let r=new FileReader();
-  r.onload=()=>res(r.result);
-  r.onerror=rej;
-  r.readAsDataURL(blob);
- });
-}
-
-function downloadBlob(blob,name){
- let a=document.createElement('a');
- let u=URL.createObjectURL(blob);
- a.href=u;
- a.download=name;
- a.click();
- setTimeout(()=>URL.revokeObjectURL(u),1500);
-}
-
-function importBackup(){
- let i=document.createElement('input');
- i.type='file';
- i.accept='application/json';
- i.onchange=async()=>{
-  let f=i.files[0];
-  if(!f)return;
-  try{
-   let d=JSON.parse(await f.text());
-   if(!Array.isArray(d.books))throw Error();
-   shelves=d.shelves||shelves;
-   await saveShelves();
-   for(let b of d.books){
-    if(b.blob&&typeof b.blob==='string'){
-     let r=await fetch(b.blob);
-     b.blob=await r.blob();
-    }
-    await saveBook(b);
-   }
-   await refresh();
-   alert('Backup ripristinato.');
-  }catch(e){
-   alert('Backup non valido o illeggibile.');
-  }
- };
- i.click();
-}
-
-async function refresh(){
- books=await allBooks();
- shelves=await getShelves();
- render();
-}
-
-document.querySelectorAll('.bottom button').forEach(b=>
- b.addEventListener('click',()=>{
-  tab=b.dataset.tab;
-  render();
- })
-);
-
-(async()=>{
- try{
-  db=await openDB();
-  await refresh();
-  if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
-   navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  }
- }catch(e){
-  console.error(e);
-  $('#view').innerHTML='<div class="empty">Impossibile inizializzare la biblioteca in questo browser.</div>';
- }
-})();
+function setView(v){currentView=v;$('#shelfFilter').value='';renderBooks()}
+function filterShelf(s){currentView='all';$('#shelfFilter').value=s;renderBooks()}
+function filterAuthor(a){currentView='all';$('#searchInput').value=a==='Autore non indicato'?'':a;renderBooks()}
+async function addShelf(){const s=prompt('Nome del nuovo scaffale:');if(!s||!s.trim())return;if(!shelves.includes(s.trim()))shelves.push(s.trim());await setMeta('shelves',shelves);renderBooks()}
+async function toggleFav(id){const b=books.find(x=>x.id===id);if(!b)return;b.favorite=!b.favorite;await saveBook(b);await refresh()}
+async function deleteBookAction(id){const b=books.find(x=>x.id===id);if(!b)return;if(!confirm(`Vuoi eliminare "${b.title}" dalla biblioteca?`))return;await deleteBook(id);await refresh()}
+function editBook(id){const b=books.find(x=>x.id===id);if(!b)return;editingId=id;$('#editTitle').value=b.title||'';$('#editAuthor').value=b.author||'';$('#editShelf').value=b.shelf||'Senza scaffale';$('#editModal').classList.add('open')}
+function closeEdit(){$('#editModal').classList.remove('open');editingId=null}
+async function saveEdit(){const b=books.find(x=>x.id===editingId);if(!b)return;b.title=$('#editTitle').value.trim()||'Senza titolo';b.author=$('#editAuthor').value.trim();b.shelf=$('#editShelf').value.trim()||'Senza scaffale';if(!shelves.includes(b.shelf)){shelves.push(b.shelf);await setMeta('shelves',shelves)}await saveBook(b);closeEdit();await refresh()}
+function chooseCover(id){selectedCoverId=id;$('#coverInput').value='';$('#coverInput').click()}
+$('#coverInput').addEventListener('change',e=>{const file=e.target.files[0];if(!file||!selectedCoverId)return;if(!file.type.startsWith('image/')){alert('Seleziona un’immagine.');return}const reader=new FileReader();reader.onload=async()=>{const b=books.find(x=>x.id===selectedCoverId);if(!b)return;b.cover=reader.result;await saveBook(b);selectedCoverId=null;await refresh();alert('Copertina salvata nella biblioteca!')};reader.onerror=()=>alert('Non è stato possibile leggere la foto.');reader.readAsDataURL(file)});
+async function removeCover(id){const b=books.find(x=>x.id===id);if(!b||!b.cover)return;if(!confirm('Vuoi rimuovere questa copertina?'))return;delete b.cover;await saveBook(b);await refresh()}
+async function readBook(id){const b=books.find(x=>x.id===id);if(!b||!b.blob){alert('Il file PDF non è disponibile.');return}if(!window.pdfjsLib){alert('Il lettore PDF non è riuscito a caricarsi. Controlla la connessione e riprova.');return}$('#readerTitle').textContent=b.title;$('#reader').classList.add('open');$('#pdfPages').innerHTML='';zoom=1;try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const data=await b.blob.arrayBuffer();currentPdf=await pdfjsLib.getDocument({data}).promise;await renderPdfPages()}catch(err){console.error(err);alert('Non è stato possibile aprire questo PDF.');closeReader()}}
+async function renderPdfPages(){const container=$('#pdfPages');container.innerHTML='';for(let n=1;n<=currentPdf.numPages;n++){const page=await currentPdf.getPage(n),viewport=page.getViewport({scale:zoom}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=viewport.width;canvas.height=viewport.height;container.appendChild(canvas);await page.render({canvasContext:ctx,viewport}).promise}}
+async function changeZoom(delta){if(!currentPdf)return;zoom=Math.max(.5,Math.min(2.5,zoom+delta));await renderPdfPages()}
+function closeReader(){currentPdf=null;$('#reader').classList.remove('open');$('#pdfPages').innerHTML=''}
+function blobToData(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
+function dataToBlob(data){const [head,body]=data.split(',');const mime=(head.match(/:(.*?);/)||[])[1]||'application/pdf';const binary=atob(body),arr=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)arr[i]=binary.charCodeAt(i);return new Blob([arr],{type:mime})}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function backupExport(){try{const data=[];for(const b of books)data.push({...b,blob:b.blob?await blobToData(b.blob):null});downloadBlob(new Blob([JSON.stringify({version:1,shelves,books:data})],{type:'application/json'}),'my-library-backup.json')}catch(e){alert('Errore durante la creazione del backup.');console.error(e)}}
+$('#restoreInput').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!confirm('Importare questo backup? I libri verranno aggiunti alla biblioteca.'))return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.books))throw new Error('Backup non valido');for(const item of data.books){const b={...item};if(typeof b.blob==='string')b.blob=dataToBlob(b.blob);await saveBook(b)}if(Array.isArray(data.shelves)){shelves=[...new Set([...shelves,...data.shelves])];await setMeta('shelves',shelves)}await refresh();alert('Backup importato.')}catch(err){alert('Il file di backup non è valido o non può essere letto.');console.error(err)}});
+init();
 </script>
-</body>
-</html>
+</body></html>
